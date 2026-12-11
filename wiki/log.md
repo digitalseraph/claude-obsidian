@@ -25,6 +25,14 @@ Parse recent entries: `grep "^## \[" wiki/log.md | head -10`
 
 ---
 
+## [2026-12-11] save | NeoXero drives and Johnny.Decimal tooling
+
+- Type: session + 2 concepts
+- Location: wiki/meta/2026-12-11-neoxero-drives-and-johnny-decimal-session.md, wiki/concepts/systemd Automount for Removable Drives.md, wiki/concepts/Johnny.Decimal Kebab-Case Naming and Tooling.md
+- From: NeoXero system work logged in claude-global `docs/system/2026-12-11-*.md` (KDE Connect popups, JD tools, 33.02 move, ExtremeSSD rename, automounts)
+
+---
+
 ## [2026-06-10] save | Cloudflare Access Breaks Session-Based PWA Logins
 
 - Type: concept

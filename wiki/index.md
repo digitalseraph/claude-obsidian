@@ -31,6 +31,8 @@ Navigation: [[overview]] | [[log]] | [[hot]] | [[dashboard]] | [[Wiki Map]] | [[
 
 ## Concepts
 
+- [[systemd Automount for Removable Drives]] - fstab `noauto,x-systemd.automount,idle-timeout` gives a USB drive a fixed `/media` path that survives replugs; check device presence before touching the path (status: developing)
+- [[Johnny.Decimal Kebab-Case Naming and Tooling]] - kebab-case is valid JD; official `jd` CLI hard-codes a space, jdlint is configurable, a small bash `jd` works across drives (status: developing)
 - [[Cloudflare Access Breaks Session-Based PWA Logins]] — Zero Trust in front of /api/* intercepts better-auth OAuth + the session-check XHR; the PWA shell hides it; fix is bypass /api*, prompt=select_account (status: developing)
 - [[PDF Bank-Statement Parsing on Workers]] — unpdf newline-free blob, per-bank layouts (PNC vs Capital One), D1 ~100-param cap, PII-safe debugging method (status: developing)
 - [[LLM Wiki Pattern]] — the pattern for building persistent, compounding knowledge bases using LLMs (status: mature)
@@ -85,6 +87,7 @@ Navigation: [[overview]] | [[log]] | [[hot]] | [[dashboard]] | [[Wiki Map]] | [[
 
 ## Sessions
 
+- [[2026-12-11-neoxero-drives-and-johnny-decimal-session]] - NeoXero: KDE Connect input capture popups (share input devices plugin), Johnny.Decimal tooling (`jd.sh`, jdlint, upstream issue #25), dev area consolidated on Samsung2Tb, ExtremeSSD rename, fstab automounts for ExtremeSSD and MyPassport
 - [[2026-05-26-marietta-na-storybook-visual-regression-session]] — marietta-na: Storybook 10 + visual regression for all 17 UI primitives (73 stories, 73 PNG baselines) via `@storybook/test-runner` + `jest-image-snapshot`; master-only CI job; five Storybook gotchas; plus bonus closeouts: generic HMAC-SHA-256 webhook signature middleware + hidden source maps with no-op-when-unset Sentry uploader. Three previously open backlog items shipped same day.
 - [[2026-05-24-marietta-na-drive-shortcut-file-kind-session]] — marietta-na: drive shortcut accepts file or folder + CI Actions cost cut (path filter, dist artifact share, Playwright cache) → followed by local-first pivot (husky pre-push, drop PR CI, master-only backstop, ~60-80% Actions cut); two CI gotchas (paths-filter permissions, `import.meta.env` module-load freeze)
 
