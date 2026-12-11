@@ -25,6 +25,14 @@ Parse recent entries: `grep "^## \[" wiki/log.md | head -10`
 
 ---
 
+## [2026-12-11] update | Plasmashell restart fix and Remote Control auto-start
+
+- Type: session update
+- Location: wiki/meta/2026-12-11-neoxero-drives-and-johnny-decimal-session.md
+- From: claude-global commits c77c7be, 8381bab (drop NVIDIA explicit-sync workaround, fd-check restarts plasmashell) and b7c8a3a (`remoteControlAtStartup: true`)
+
+---
+
 ## [2026-12-11] save | NeoXero drives and Johnny.Decimal tooling
 
 - Type: session + 2 concepts

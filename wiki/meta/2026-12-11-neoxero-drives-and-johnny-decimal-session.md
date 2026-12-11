@@ -45,6 +45,20 @@ See [[Johnny.Decimal Kebab-Case Naming and Tooling]].
 - Added `SUDO_ASKPASS=/usr/bin/ksshaskpass` to `~/.bashrc` so `sudo -A` works in Konsole too.
 - Committed Claude Code's own `settings.json` rewrite after three plugin installs (no hooks or MCP servers in them).
 
+## Plasmashell restarts (NVIDIA explicit-sync workaround)
+
+- Symptom: the Plasma UI restarted on its own. Journal: `xdg_surface error 3: attached a buffer before configure event`, a Wayland protocol error that kills plasmashell.
+- Root cause: the `__NV_DISABLE_EXPLICIT_SYNC=1` drop-in for `plasma-plasmashell.service`, added 2026-11-29 to stop the NVIDIA 580xx sync_file fd leak (KDE bug 497424). Without explicit sync, plasmashell hits the protocol error (KDE bug 507934, closed as not a bug).
+- Fix: removed the drop-in. The fd leak returns, so `scripts/plasmashell-fd-check.sh` (hourly user timer) now restarts plasmashell at 70% of its open-file limit (`FD_RESTART_PCT`) instead of only warning. Commits c77c7be and 8381bab; log in `docs/system/2026-11-29-plasmashell-freeze.md`.
+- Trade-off: a planned restart about once a day beats random crashes.
+
+## Remote Control auto-start
+
+- Set `"remoteControlAtStartup": true` in `home/dot_claude/settings.json` (commit b7c8a3a). Every new interactive Claude Code session connects to Remote Control.
+- The key belongs in user `settings.json`, not `~/.claude.json`. A project `.claude/settings.json` can set `false` to turn it off for one repo; a project `true` is ignored.
+- Blocked by `DISABLE_TELEMETRY`, `DO_NOT_TRACK`, `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`, `CLAUDE_CODE_DISABLE_FEATURE_FLAGS`, or a non-Anthropic `ANTHROPIC_BASE_URL`. None are set on NeoXero.
+- Source: https://code.claude.com/docs/en/remote-control
+
 ## Lessons
 
 - Read a tool's matching code before adopting it: a one-line `find -name "$id *"` decided that the official CLI was unusable here.
