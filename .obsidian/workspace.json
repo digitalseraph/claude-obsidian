@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "f0f1404841dd834d",
+        "id": "82d1e2a4d14df710",
         "type": "tabs",
         "children": [
           {
-            "id": "b98e8a55b0c05a16",
+            "id": "6222b4d4e161e96e",
             "type": "leaf",
             "state": {
               "type": "graph",
@@ -214,7 +214,7 @@
       "smart-connections:Smart Lookup: Open lookup view": false
     }
   },
-  "active": "b98e8a55b0c05a16",
+  "active": "6222b4d4e161e96e",
   "lastOpenFiles": [
     "wiki/hot.md",
     "wiki/comparisons/Wiki vs RAG.md",
